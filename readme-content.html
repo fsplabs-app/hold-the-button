@@ -1,0 +1,305 @@
+﻿<h1>Hold The Button</h1>
+<p>Juego mobile-first donde mantenés presionado un botón gigante y acumulás puntos por segundo. Ranking global en tiempo real.</p>
+<p>[screenshot aquí]</p>
+<hr>
+<h2>Qué necesitás antes de empezar</h2>
+<p>Vas a necesitar crear cuentas (gratis) en 3 servicios. Ninguno te pide tarjeta de crédito.</p>
+<table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>Para qué sirve</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>GitHub</strong></td>
+<td>Guardar tu código en la nube</td>
+<td><a href="https://github.com/signup">https://github.com/signup</a></td>
+</tr>
+<tr>
+<td><strong>Supabase</strong></td>
+<td>Base de datos (guarda los scores)</td>
+<td><a href="https://supabase.com">https://supabase.com</a></td>
+</tr>
+<tr>
+<td><strong>Vercel</strong></td>
+<td>Publicar la web online</td>
+<td><a href="https://vercel.com">https://vercel.com</a></td>
+</tr>
+</tbody></table>
+<p>También necesitás tener instalado en tu computadora:</p>
+<ul>
+<li><strong>Node.js</strong> (version 18 o más nueva) — descargalo de <a href="https://nodejs.org">https://nodejs.org</a> (elegí la versión LTS, siguiente siguiente siguiente, listo)</li>
+<li><strong>Git</strong> — descargalo de <a href="https://git-scm.com/downloads">https://git-scm.com/downloads</a> (siguiente siguiente siguiente, listo)</li>
+</ul>
+<p>Para verificar que los tenés instalados, abrí una terminal (en Windows: buscá &quot;cmd&quot; o &quot;PowerShell&quot; en el menú inicio) y escribí:</p>
+<pre><code>node --version
+</code></pre>
+<p>Debería decir algo como <code>v18.17.0</code> o más alto. Si dice &quot;no se reconoce el comando&quot; es que no se instaló bien.</p>
+<pre><code>git --version
+</code></pre>
+<p>Debería decir algo como <code>git version 2.42.0</code>. Mismo, si da error, reinstalá Git.</p>
+<hr>
+<h2>PASO 1 — Subir el código a GitHub</h2>
+<h3>1.1 Crear un repositorio en GitHub</h3>
+<ol>
+<li>Andá a <a href="https://github.com">https://github.com</a> y logueate.</li>
+<li>Arriba a la derecha hacé click en el <strong>+</strong> y después en <strong>&quot;New repository&quot;</strong>.</li>
+<li>Completá:<ul>
+<li><strong>Repository name</strong>: <code>hold-the-button</code></li>
+<li><strong>Description</strong> (opcional): <code>Juego de mantener presionado un botón</code></li>
+<li>Dejá marcado <strong>Public</strong></li>
+<li><strong>NO</strong> marques &quot;Add a README file&quot; (ya tenemos uno)</li>
+<li><strong>NO</strong> marques nada de .gitignore ni license</li>
+</ul>
+</li>
+<li>Hacé click en <strong>&quot;Create repository&quot;</strong>.</li>
+<li>Te va a mostrar una página con instrucciones. <strong>Dejá esa página abierta</strong>, la vas a necesitar en un momento.</li>
+</ol>
+<h3>1.2 Subir tu código</h3>
+<p>Abrí una terminal y navegá hasta la carpeta del proyecto. Si tu proyecto está en <code>B:\Claude\Proyecto1\hold-the-button</code>, escribí:</p>
+<pre><code>cd B:\Claude\Proyecto1\hold-the-button
+</code></pre>
+<p>Ahora ejecutá estos comandos <strong>uno por uno</strong> (copiá y pegá cada línea, presioná Enter, esperá que termine, y pasá a la siguiente):</p>
+<pre><code>git init
+</code></pre>
+<pre><code>git add -A
+</code></pre>
+<pre><code>git commit -m &quot;first commit&quot;
+</code></pre>
+<pre><code>git branch -M main
+</code></pre>
+<p>Ahora necesitás el link de tu repo. Volvé a la página de GitHub que dejaste abierta. Buscá donde dice algo como:</p>
+<pre><code>git remote add origin https://github.com/TU-USUARIO/hold-the-button.git
+</code></pre>
+<p>Copiá ESA línea completa (con tu usuario real, no &quot;TU-USUARIO&quot;) y pegala en la terminal. Presioná Enter.</p>
+<p>Después escribí:</p>
+<pre><code>git push -u origin main
+</code></pre>
+<p>Te puede pedir tu usuario y contraseña de GitHub. Si te pide contraseña y no funciona con tu contraseña normal, necesitás un &quot;Personal Access Token&quot;:</p>
+<ol>
+<li>Andá a <a href="https://github.com/settings/tokens">https://github.com/settings/tokens</a></li>
+<li>Click en <strong>&quot;Generate new token (classic)&quot;</strong></li>
+<li>Ponele nombre &quot;hold-the-button&quot;, marcá el checkbox <strong>&quot;repo&quot;</strong>, y click en <strong>&quot;Generate token&quot;</strong></li>
+<li>Copiá el token (empieza con <code>ghp_...</code>) y usalo como contraseña</li>
+</ol>
+<p>Si todo salió bien, refrescá tu página de GitHub y vas a ver todos tus archivos ahí.</p>
+<hr>
+<h2>PASO 2 — Configurar Supabase (la base de datos)</h2>
+<p>Supabase es donde se guardan los puntajes de todos los jugadores.</p>
+<h3>2.1 Crear un proyecto en Supabase</h3>
+<ol>
+<li>Andá a <a href="https://supabase.com">https://supabase.com</a> y hacé click en <strong>&quot;Start your project&quot;</strong>.</li>
+<li>Logueate con tu cuenta de GitHub (es lo más fácil).</li>
+<li>Hacé click en <strong>&quot;New project&quot;</strong>.</li>
+<li>Completá:<ul>
+<li><strong>Organization</strong>: si no tenés, te pide crear una. Ponele cualquier nombre (ej: &quot;Personal&quot;).</li>
+<li><strong>Name</strong>: <code>hold-the-button</code></li>
+<li><strong>Database Password</strong>: poné una contraseña y <strong>guardala en un archivo de texto</strong> por las dudas (no la vas a usar mucho, pero no la pierdas).</li>
+<li><strong>Region</strong>: elegí la más cercana a vos (ej: <code>South America (São Paulo)</code> si estás en Argentina).</li>
+</ul>
+</li>
+<li>Hacé click en <strong>&quot;Create new project&quot;</strong>.</li>
+<li>Esperá 1-2 minutos mientras se crea. Vas a ver una pantalla de loading.</li>
+</ol>
+<h3>2.2 Copiar las claves de Supabase</h3>
+<p>Una vez que el proyecto esté listo:</p>
+<ol>
+<li><p>En el menú de la izquierda, hacé click en el ícono de <strong>engranaje</strong> (Settings), o andá a <strong>Project Settings</strong>.</p>
+</li>
+<li><p>Hacé click en <strong>&quot;API&quot;</strong> en el menú de la izquierda (dentro de Settings).</p>
+</li>
+<li><p>Vas a ver dos datos importantes:</p>
+<ul>
+<li><strong>Project URL</strong> — algo como <code>https://xyzxyzxyz.supabase.co</code></li>
+<li><strong>anon public key</strong> — un texto largo que empieza con <code>eyJ...</code></li>
+</ul>
+</li>
+<li><p><strong>Copiá estos dos valores y guardalos en un archivo de texto.</strong> Los vas a necesitar en el paso 3.</p>
+</li>
+</ol>
+<h3>2.3 Crear la tabla de scores</h3>
+<p>Ahora necesitás crear la tabla donde se van a guardar los puntajes.</p>
+<ol>
+<li>En el menú de la izquierda de Supabase, hacé click en <strong>&quot;SQL Editor&quot;</strong> (ícono de <code>&lt;/&gt;</code>).</li>
+<li>Se abre un editor de texto. <strong>Borrá todo</strong> lo que haya escrito ahí.</li>
+<li>Copiá y pegá TODO este bloque:</li>
+</ol>
+<pre><code class="language-sql">CREATE TABLE scores (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  player_name TEXT NOT NULL CHECK (char_length(player_name) BETWEEN 1 AND 20),
+  score REAL NOT NULL CHECK (score &gt; 0),
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_scores_ranking ON scores (score DESC);
+
+ALTER TABLE scores ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY &quot;Scores visibles para todos&quot;
+  ON scores FOR SELECT
+  USING (true);
+
+CREATE POLICY &quot;Cualquiera puede enviar score&quot;
+  ON scores FOR INSERT
+  WITH CHECK (true);
+
+ALTER PUBLICATION supabase_realtime ADD TABLE scores;
+</code></pre>
+<ol start="4">
+<li>Hacé click en el botón <strong>&quot;Run&quot;</strong> (o presioná Ctrl+Enter).</li>
+<li>Abajo debería decir <strong>&quot;Success. No rows returned&quot;</strong> — eso está bien, significa que funcionó.</li>
+</ol>
+<h3>2.4 Verificar que se creó la tabla</h3>
+<ol>
+<li>En el menú de la izquierda, hacé click en <strong>&quot;Table Editor&quot;</strong> (ícono de tabla).</li>
+<li>Deberías ver una tabla llamada <strong>&quot;scores&quot;</strong> en la lista.</li>
+<li>Si la ves, todo está bien. Si no la ves, volvé al paso 2.3 y fijate si el SQL se ejecutó sin errores.</li>
+</ol>
+<hr>
+<h2>PASO 3 — Deploy en Vercel (publicar online)</h2>
+<h3>3.1 Conectar Vercel con GitHub</h3>
+<ol>
+<li>Andá a <a href="https://vercel.com">https://vercel.com</a> y hacé click en <strong>&quot;Sign Up&quot;</strong>.</li>
+<li>Elegí <strong>&quot;Continue with GitHub&quot;</strong> y autorizá.</li>
+<li>Ya estás adentro.</li>
+</ol>
+<h3>3.2 Importar el proyecto</h3>
+<ol>
+<li>En el dashboard de Vercel, hacé click en <strong>&quot;Add New...&quot;</strong> → <strong>&quot;Project&quot;</strong>.</li>
+<li>Te muestra tus repos de GitHub. Buscá <strong>&quot;hold-the-button&quot;</strong> y hacé click en <strong>&quot;Import&quot;</strong>.</li>
+<li>En la pantalla de configuración:<ul>
+<li><strong>Framework Preset</strong>: debería detectar automáticamente <strong>&quot;Vite&quot;</strong>. Si no, seleccionalo del dropdown.</li>
+<li><strong>Root Directory</strong>: dejá vacío (no cambies nada).</li>
+<li><strong>Build Command</strong>: dejá el default (<code>npm run build</code> o <code>vite build</code>).</li>
+<li><strong>Output Directory</strong>: dejá el default (<code>dist</code>).</li>
+</ul>
+</li>
+</ol>
+<h3>3.3 Agregar las variables de entorno (MUY IMPORTANTE)</h3>
+<p>Antes de hacer deploy, necesitás agregar las claves de Supabase. En la misma pantalla de Vercel donde estás:</p>
+<ol>
+<li><p>Buscá la sección <strong>&quot;Environment Variables&quot;</strong> (puede que tengas que expandirla).</p>
+</li>
+<li><p>Agregá estas dos variables <strong>una por una</strong>:</p>
+<p><strong>Primera variable:</strong></p>
+<ul>
+<li><strong>Name</strong>: <code>VITE_SUPABASE_URL</code></li>
+<li><strong>Value</strong>: pegá tu Project URL de Supabase (la del paso 2.2, ej: <code>https://xyzxyzxyz.supabase.co</code>)</li>
+<li>Hacé click en <strong>&quot;Add&quot;</strong></li>
+</ul>
+<p><strong>Segunda variable:</strong></p>
+<ul>
+<li><strong>Name</strong>: <code>VITE_SUPABASE_ANON_KEY</code></li>
+<li><strong>Value</strong>: pegá tu anon public key de Supabase (la del paso 2.2, el texto largo que empieza con <code>eyJ...</code>)</li>
+<li>Hacé click en <strong>&quot;Add&quot;</strong></li>
+</ul>
+</li>
+<li><p>Verificá que las dos variables están listadas.</p>
+</li>
+</ol>
+<h3>3.4 Deploy</h3>
+<ol>
+<li>Hacé click en <strong>&quot;Deploy&quot;</strong>.</li>
+<li>Esperá 1-2 minutos. Vas a ver un log con el progreso del build.</li>
+<li>Si todo salió bien, vas a ver un mensaje de <strong>&quot;Congratulations!&quot;</strong> con un preview de tu sitio.</li>
+<li>Tu juego ya está online en una URL tipo: <code>https://hold-the-button-xxxxx.vercel.app</code></li>
+</ol>
+<h3>3.5 Configurar dominio personalizado (opcional)</h3>
+<p>Si querés que la URL sea <code>holdthebutton.vercel.app</code> (sin los caracteres random):</p>
+<ol>
+<li>Andá a tu proyecto en Vercel → <strong>&quot;Settings&quot;</strong> → <strong>&quot;Domains&quot;</strong>.</li>
+<li>Escribí <code>holdthebutton</code> y hacé click en <strong>&quot;Add&quot;</strong>.</li>
+<li>Si está disponible, listo. Si no, probá otro nombre.</li>
+</ol>
+<hr>
+<h2>PASO 4 — Probar que todo funciona</h2>
+<ol>
+<li>Abrí tu URL de Vercel en el celular.</li>
+<li>Poné tu nombre y tocá &quot;Jugar&quot;.</li>
+<li>Mantené presionado el botón y verificá que:<ul>
+<li>El score sube (0.1 por cada 100ms = 1 punto por segundo).</li>
+<li>Al soltar aparece el modal con tu score.</li>
+<li>En Rankings aparece tu score.</li>
+</ul>
+</li>
+<li>Abrí la URL en otro celular o navegador, jugá con otro nombre, y verificá que los dos scores aparecen en el ranking.</li>
+</ol>
+<p><strong>Si el ranking dice &quot;Conectá Supabase para ver el ranking&quot;</strong>: las variables de entorno no se configuraron bien. Revisá el paso 3.3.</p>
+<p><strong>Si el ranking no muestra scores nuevos en tiempo real</strong>: revisá que ejecutaste la última línea del SQL (la de <code>ALTER PUBLICATION</code>). Volvé al SQL Editor de Supabase y ejecutá solo esa línea:</p>
+<pre><code class="language-sql">ALTER PUBLICATION supabase_realtime ADD TABLE scores;
+</code></pre>
+<hr>
+<h2>Cómo correrlo en tu computadora (desarrollo local)</h2>
+<p>Si querés hacer cambios y probar en tu máquina antes de publicar:</p>
+<ol>
+<li><p>Abrí una terminal en la carpeta del proyecto:</p>
+<pre><code>cd B:\Claude\Proyecto1\hold-the-button
+</code></pre>
+</li>
+<li><p>Creá el archivo <code>.env</code> copiando el ejemplo:</p>
+<pre><code>copy .env.example .env
+</code></pre>
+</li>
+<li><p>Abrí el archivo <code>.env</code> con cualquier editor de texto (Bloc de notas, VS Code, etc.) y reemplazá los valores:</p>
+<pre><code>VITE_SUPABASE_URL=https://TU-PROJECT-ID.supabase.co
+VITE_SUPABASE_ANON_KEY=eyJ-TU-CLAVE-LARGA-AQUI
+VITE_APP_URL=http://localhost:5173
+</code></pre>
+</li>
+<li><p>Instalá las dependencias (solo la primera vez):</p>
+<pre><code>npm install
+</code></pre>
+</li>
+<li><p>Arrancá el servidor de desarrollo:</p>
+<pre><code>npm run dev
+</code></pre>
+</li>
+<li><p>Abrí el navegador en <code>http://localhost:5173</code></p>
+</li>
+</ol>
+<p>Para parar el servidor: presioná <code>Ctrl + C</code> en la terminal.</p>
+<hr>
+<h2>Cómo publicar cambios</h2>
+<p>Cada vez que hagas cambios en el código y quieras que se vean online:</p>
+<ol>
+<li>Abrí la terminal en la carpeta del proyecto.</li>
+<li>Escribí estos comandos uno por uno:</li>
+</ol>
+<pre><code>git add -A
+</code></pre>
+<pre><code>git commit -m &quot;descripcion de lo que cambiaste&quot;
+</code></pre>
+<pre><code>git push
+</code></pre>
+<p>Vercel detecta automáticamente el push y re-deploya en 1-2 minutos. No tenés que hacer nada más.</p>
+<hr>
+<h2>Monetización</h2>
+<h3>Google AdSense (ads)</h3>
+<p>El juego ya tiene placeholders para ads. Para activar ads reales:</p>
+<ol>
+<li>Creá una cuenta en <a href="https://adsense.google.com">https://adsense.google.com</a> (necesitás un sitio web activo con tráfico).</li>
+<li>Google te va a dar un ID tipo <code>ca-pub-1234567890</code>.</li>
+<li>En Vercel, andá a <strong>Settings</strong> → <strong>Environment Variables</strong> y agregá:<ul>
+<li><strong>Name</strong>: <code>VITE_ADSENSE_ID</code></li>
+<li><strong>Value</strong>: tu ID de AdSense</li>
+</ul>
+</li>
+<li>Re-deployá (hacé un push cualquiera a GitHub).</li>
+</ol>
+<h3>Premium / Remover Ads</h3>
+<p>El botón &quot;Remover Ads — US$1.99&quot; abre un link configurable. Para que funcione de verdad necesitás integrar un procesador de pagos como Stripe o MercadoPago (eso ya es desarrollo más avanzado).</p>
+<hr>
+<h2>Tech Stack</h2>
+<ul>
+<li><strong>React 18</strong> + Vite 5</li>
+<li><strong>Tailwind CSS 3.4</strong> (PostCSS)</li>
+<li><strong>Framer Motion</strong> (animaciones)</li>
+<li><strong>Lucide React</strong> (íconos)</li>
+<li><strong>Supabase</strong> (base de datos + realtime)</li>
+<li><strong>Vercel</strong> (hosting)</li>
+</ul>
+<h2>Licencia</h2>
+<p>MIT</p>
+
